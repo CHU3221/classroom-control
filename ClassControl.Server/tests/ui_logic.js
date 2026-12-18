@@ -1,0 +1,32 @@
+"use strict";
+// Exercise the actual UI helpers/state transitions with a minimal DOM.
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+const root=path.join(__dirname,".."),source=fs.readFileSync(path.join(root,"static/app.js"),"utf8"),html=fs.readFileSync(path.join(root,"static/index.html"),"utf8");
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(new Set(ids).size,ids.length);
+for(const m of source.matchAll(/\$\("([^"]+)"\)/g))assert(ids.includes(m[1]),"Missing DOM ID: "+m[1]);
+assert(!html.includes('minlength="12"'));
+assert(!html.includes('data-tab="profiles"'));
+const elements=Object.fromEntries(ids.map(id=>[id,{hidden:false,checked:false,disabled:false,textContent:"",classList:{toggle(){}}}]));
+const context=vm.createContext({document:{getElementById:id=>elements[id]},structuredClone,console,assert});
+vm.runInContext(source.slice(0,source.indexOf('$("login").onsubmit'))+`
+renderPage=()=>{};renderLive=()=>{};renderAllow=()=>{};
+assert.equal(parseClock("900"),540);
+assert.equal(parseClock("14:23"),863);
+assert.equal(parseClock("24:00",true),1440);
+for(const bad of ["24:00","12:60","1260","9","-1:10","", "25:00"])assert.equal(parseClock(bad),null,bad);
+assert.equal(parseClock("24:01",true),null);
+assert.deepEqual(toggleSelection(["a"],"b"),["a","b"]);
+assert.deepEqual(toggleSelection(["a","b"],"a"),["b"]);
+const s={schema_version:3,automatic_enabled:false,control_epoch:0,categories:[],weekly_schedule:[],allow_presets:[],allow_override:null};
+const j=(revision,settings=s)=>({settings,settings_revision:revision,server:{revision:"srv",groups:[{id:"a",name:"A"},{id:"b",name:"B"}]},csrf:"csrf"});
+adopted(j("rev1"),"force");assert(!dirty());assert($("savebar").hidden);
+draft.categories.push({id:"local"});draft.automatic_enabled=true;changed();assert(dirty());assert(!$("savebar").hidden);
+const overlay={name:"break",group_ids:["a"],starts_at:"2026-12-18T01:00:00Z",expires_at:"2026-12-18T01:15:00Z"};
+adopted(j("rev2",{...s,allow_override:overlay}),"control");assert.equal(draft.categories.length,1);assert(draft.automatic_enabled);assert.equal(draft.allow_override.name,"break");assert(!conflict);
+adopted(j("rev3",{...s,allow_override:overlay,control_epoch:1}),"stop");assert(!draft.automatic_enabled);assert.equal(draft.control_epoch,1);assert.equal(draft.categories.length,1);assert(!conflict);
+adopted(j("rev4",{...s,allow_override:overlay,control_epoch:2,categories:[{id:"remote"}]}));assert(conflict);assert($("save").disabled);
+adopted(j("rev4",{...s,allow_override:overlay,control_epoch:2,categories:[{id:"remote"}]}),"force");assert(!dirty());assert(!conflict);assert($("savebar").hidden);
+allowSelection=["a","missing"];adopted(j("rev4",{...s,control_epoch:2}));assert.deepEqual(allowSelection,["a"]);
+`,context);
+console.log("PASS: DOM references, clock input, chips, dirty footer, overlay merge, repeated OPEN, conflict/discard, stale group selection");

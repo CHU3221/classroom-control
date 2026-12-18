@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="ClassControl.Agent/ClassControl.Agent.vcxproj" Id="c80fc9eb-05bb-4008-9ec3-d6d344d22bde" />
+  <Project Path="ClassControl.Manager/ClassControl.Manager.vcxproj" Id="3550f480-f91c-4f29-b845-34f949d8130d" />
+</Solution>

@@ -1,0 +1,15 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const root=path.join(__dirname,"..");
+const js=fs.readFileSync(path.join(root,"static/app.js"),"utf8"),html=fs.readFileSync(path.join(root,"static/index.html"),"utf8"),css=fs.readFileSync(path.join(root,"static/style.css"),"utf8");
+assert.deepEqual([...html.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]),["overview","categories","server"]);
+assert.match(js,/\/api\/admin\/deployment\/download\?group_id=/);
+assert.match(js,/if\(dirty\(\)\).*먼저 변경사항을 저장하거나 취소하세요/);
+assert.match(js,/confirm_enable:enable/);
+assert.match(js,/action:"stop"/);
+assert.match(js,/modal-message/);
+assert.match(js,/setTimeout\(hide,30000\)/);
+assert(!js.includes('action:"manual"'));
+assert.match(css,/position:\s*sticky/);
+assert.match(css,/position:\s*fixed/);
+console.log("PASS: static UI wiring, three tabs, group install route, explicit enable, OPEN, secret timeout, sticky layout");

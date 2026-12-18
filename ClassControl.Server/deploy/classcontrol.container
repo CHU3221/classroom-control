@@ -1,0 +1,18 @@
+[Unit]
+Description=ClassControl Server
+
+[Container]
+Image=localhost/classcontrol:1.1.0
+ContainerName=classcontrol
+PublishPort=127.0.0.1:7604:8080
+Volume=classcontrol-data:/data:Z,U
+EnvironmentFile=%h/.config/classcontrol/server.env
+# Optional credential reload (uncomment both after preparing the directory):
+# Volume=%h/.config/classcontrol/admin:/config:ro,Z
+# Environment=ADMIN_ENV_FILE=/config/admin.env
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

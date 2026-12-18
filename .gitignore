@@ -1,0 +1,143 @@
+
+# ============================================================
+# Visual Studio
+# ============================================================
+
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+*.VC.VC.opendb
+*.ipch
+*.aps
+
+# ============================================================
+# C++ Build Outputs
+# ============================================================
+
+[Dd]ebug/
+[Rr]elease/
+[Rr]elWithDebInfo/
+[Mm]inSizeRel/
+x64/
+x86/
+[Bb]uild/
+[Oo]ut/
+ipch/
+
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.pch
+*.idb
+*.tlog
+*.res
+*.iobj
+*.ipdb
+*.lastbuildstate
+*.recipe
+*.FileListAbsolute.txt
+
+# ============================================================
+# CMake
+# ============================================================
+
+CMakeCache.txt
+CMakeFiles/
+CMakeUserPresets.json
+cmake_install.cmake
+cmake-build-*/
+compile_commands.json
+
+# ============================================================
+# Python
+# ============================================================
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+
+# ============================================================
+# ClassControl Configuration / Secrets
+# ============================================================
+
+config.ini
+installconfig.ini
+.env
+.env.*
+*.env
+!.env.example
+!.env.*.example
+!*.env.example
+server.env
+admin.env
+auth.json
+credentials.json
+server.json
+*.pem
+*.key
+*.pfx
+
+# ============================================================
+# ClassControl Runtime Data
+# ============================================================
+
+data/
+logs/
+state/
+*.log
+*.log.*
+manager.json
+manager.*.backup.json
+policy.json
+policies.json
+recovery.json
+deployment/
+deployment-binaries.zip
+backups/
+backup/
+
+# ============================================================
+# Temporary Files / Deployment Archives
+# ============================================================
+
+*.tmp
+*.temp
+*.bak
+*.swp
+*.zip
+*.7z
+*.tar.gz
+*.tar
+
+# ============================================================
+# Operating System
+# ============================================================
+
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ============================================================
+# Public release binaries
+# ============================================================
+
+!/Client Release/
+!/Client Release/ClassControl.Agent.exe
+!/Client Release/ClassControl.Manager.exe
